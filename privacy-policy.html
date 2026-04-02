@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Z-LOG — Gizlilik Politikası</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #090c10;
+    --bg-card: #0f1318;
+    --border: #1e2530;
+    --neon: #00ff88;
+    --neon-dim: rgba(0,255,136,0.08);
+    --text: #e8edf2;
+    --text-secondary: #8a95a3;
+    --text-muted: #4a5568;
+    --accent: #00ccff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.8;
+    min-height: 100vh;
+  }
+
+  /* Grid background */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,255,136,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,255,136,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 60px 24px 80px;
+    position: relative;
+    z-index: 1;
+  }
+
+  header {
+    text-align: center;
+    margin-bottom: 56px;
+    padding-bottom: 40px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .logo {
+    font-family: 'Orbitron', monospace;
+    font-weight: 900;
+    font-size: 2.2rem;
+    letter-spacing: 0.15em;
+    color: var(--neon);
+    text-shadow: 0 0 30px rgba(0,255,136,0.4);
+    margin-bottom: 8px;
+  }
+
+  .logo span {
+    color: var(--text-secondary);
+    font-weight: 400;
+    font-size: 1rem;
+    letter-spacing: 0.3em;
+    display: block;
+    margin-top: 4px;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  h1 {
+    font-family: 'Orbitron', monospace;
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    color: var(--text-secondary);
+    margin-top: 24px;
+    text-transform: uppercase;
+  }
+
+  .meta {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-top: 12px;
+    letter-spacing: 0.05em;
+  }
+
+  .section {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 32px;
+    margin-bottom: 20px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .section::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--neon), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .section:hover::before { opacity: 0.4; }
+
+  .section-num {
+    font-family: 'Orbitron', monospace;
+    font-size: 0.65rem;
+    color: var(--neon);
+    letter-spacing: 0.2em;
+    margin-bottom: 10px;
+    opacity: 0.7;
+  }
+
+  h2 {
+    font-family: 'Orbitron', monospace;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: 0.1em;
+    margin-bottom: 16px;
+    text-transform: uppercase;
+  }
+
+  p {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    margin-bottom: 12px;
+  }
+
+  p:last-child { margin-bottom: 0; }
+
+  ul {
+    list-style: none;
+    margin: 12px 0;
+  }
+
+  ul li {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    padding: 6px 0 6px 20px;
+    position: relative;
+    border-bottom: 1px solid rgba(30,37,48,0.5);
+  }
+
+  ul li:last-child { border-bottom: none; }
+
+  ul li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--neon);
+    font-size: 0.7rem;
+    top: 8px;
+    opacity: 0.7;
+  }
+
+  .highlight-box {
+    background: var(--neon-dim);
+    border: 1px solid rgba(0,255,136,0.15);
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin: 16px 0;
+    font-size: 0.85rem;
+    color: var(--text);
+    font-weight: 400;
+  }
+
+  .highlight-box strong {
+    color: var(--neon);
+    font-weight: 500;
+  }
+
+  .warning-box {
+    background: rgba(255,80,80,0.06);
+    border: 1px solid rgba(255,80,80,0.2);
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin: 16px 0;
+    font-size: 0.85rem;
+    color: #ff8080;
+  }
+
+  a {
+    color: var(--neon);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(0,255,136,0.3);
+    transition: border-color 0.2s;
+  }
+
+  a:hover { border-color: var(--neon); }
+
+  footer {
+    text-align: center;
+    padding-top: 40px;
+    border-top: 1px solid var(--border);
+    margin-top: 20px;
+  }
+
+  footer p {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    letter-spacing: 0.05em;
+  }
+
+  .lang-switch {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 40px;
+  }
+
+  .lang-btn {
+    font-family: 'Orbitron', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    padding: 6px 16px;
+    border-radius: 4px;
+    cursor: pointer;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--text-muted);
+    transition: all 0.2s;
+  }
+
+  .lang-btn.active {
+    border-color: var(--neon);
+    color: var(--neon);
+    background: var(--neon-dim);
+  }
+
+  .en-content { display: none; }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header>
+    <div class="logo">Z-LOG<span>KRİPTO ANALİZ PLATFORMU</span></div>
+    <h1>Gizlilik Politikası</h1>
+    <p class="meta">Son güncelleme: 02 Nisan 2026 &nbsp;·&nbsp; Versiyon 1.0</p>
+  </header>
+
+  <div class="lang-switch">
+    <button class="lang-btn active" onclick="switchLang('tr')">🇹🇷 TÜRKÇE</button>
+    <button class="lang-btn" onclick="switchLang('en')">🇬🇧 ENGLISH</button>
+  </div>
+
+  <!-- TÜRKÇE İÇERİK -->
+  <div class="tr-content">
+
+    <div class="highlight-box">
+      <strong>Önemli Not:</strong> Z-LOG yalnızca teknik analiz ve piyasa verisi sunan bir bilgi platformudur. Uygulama içinde herhangi bir finansal işlem, para transferi veya yatırım gerçekleştirilmez. Sunulan analizler yatırım tavsiyesi niteliği taşımaz.
+    </div>
+
+    <div class="section">
+      <div class="section-num">01</div>
+      <h2>Veri Sorumlusu</h2>
+      <p>Bu gizlilik politikası, Z-LOG mobil uygulamasını ("Uygulama") kullananların kişisel verilerinin nasıl toplandığını, kullanıldığını ve korunduğunu açıklar.</p>
+      <p>Veri sorumlusu: Z-LOG Geliştirici Ekibi<br>
+      İletişim: <a href="mailto:durmzz9@gmail.com">durmzz9@gmail.com</a></p>
+    </div>
+
+    <div class="section">
+      <div class="section-num">02</div>
+      <h2>Toplanan Veriler</h2>
+      <p>Uygulamamız aşağıdaki verileri toplar:</p>
+      <ul>
+        <li>E-posta adresi (hesap oluşturma ve kimlik doğrulama için)</li>
+        <li>Cihaz kimliği ve parmak izi (tek cihaz güvenlik kontrolü için)</li>
+        <li>Uygulama kullanım verileri (sinyal geçmişi, simülasyon sonuçları)</li>
+        <li>Abonelik durumu ve satın alma geçmişi</li>
+        <li>Tercihler (dil, tema, alarm ayarları)</li>
+        <li>Hata raporları ve performans verileri</li>
+      </ul>
+      <p>Uygulama hiçbir şekilde finansal hesap bilgisi, banka kartı numarası veya borsa API anahtarı toplamaz.</p>
+    </div>
+
+    <div class="section">
+      <div class="section-num">03</div>
+      <h2>Verilerin Kullanım Amacı</h2>
+      <ul>
+        <li>Hesap oluşturma ve kimlik doğrulama</li>
+        <li>Abonelik yönetimi (PRO / ELITE tier kontrolü)</li>
+        <li>Tek cihaz güvenlik sistemi (aynı hesabın birden fazla cihazda kullanımını önleme)</li>
+        <li>Push bildirim ve sinyal uyarıları gönderme</li>
+        <li>Uygulama performansını iyileştirme</li>
+        <li>Teknik destek sağlama</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <div class="section-num">04</div>
+      <h2>Üçüncü Taraf Hizmetler</h2>
+      <p>Uygulama aşağıdaki üçüncü taraf hizmetleri kullanmaktadır:</p>
+      <ul>
+        <li><strong style="color:var(--text)">Firebase (Google)</strong> — kimlik doğrulama, veritabanı, bildirimler</li>
+        <li><strong style="color:var(--text)">Binance API</strong> — gerçek zamanlı kripto piyasa verisi (salt okunur, anonim)</li>
+        <li><strong style="color:var(--text)">Alternative.me</strong> — Fear & Greed Index verisi</li>
+        <li><strong style="color:var(--text)">Huawei Ads Kit</strong> — ücretsiz kullanıcılara reklam gösterimi</li>
+        <li><strong style="color:var(--text)">Huawei IAP</strong> — uygulama içi satın alma işlemleri</li>
+      </ul>
+      <p>Bu hizmetlerin kendi gizlilik politikaları geçerlidir. Binance API yalnızca genel piyasa verisi çeker; kullanıcıya ait borsa hesabına erişim söz konusu değildir.</p>
+    </div>
+
+    <div class="section">
+      <div class="section-num">05</div>
+      <h2>Veri Güvenliği</h2>
+      <ul>
+        <li>Tüm veriler şifreli bağlantı (HTTPS/TLS) üzerinden iletilir</li>
+        <li>Hassas veriler cihazda şifreli depolanır (flutter_secure_storage + AES)</li>
+        <li>Şüpheli cihazlar (root, emülatör) otomatik olarak tespit edilir</li>
+        <li>Tek cihaz kontrolü ile hesap paylaşımı engellenir</li>
+        <li>Firebase güvenlik kuralları ile yetkisiz veri erişimi önlenir</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <div class="section-num">06</div>
+      <h2>Veri Saklama Süresi</h2>
+      <p>Kullanıcı verileri, hesap aktif olduğu sürece saklanır. Hesap silme talebinde veriler 30 gün içinde kalıcı olarak silinir. Yasal zorunluluk gerektiren durumlar saklı kalmak kaydıyla veriler üçüncü taraflarla paylaşılmaz.</p>
+    </div>
+
+    <div class="section">
+      <div class="section-num">07</div>
+      <h2>Kullanıcı Hakları</h2>
+      <ul>
+        <li>Kişisel verilerinize erişim talep edebilirsiniz</li>
+        <li>Verilerinizin düzeltilmesini isteyebilirsiniz</li>
+        <li>Hesabınızın ve tüm verilerinizin silinmesini talep edebilirsiniz</li>
+        <li>Veri işleme faaliyetlerine itiraz edebilirsiniz</li>
+      </ul>
+      <p>Talepleriniz için: <a href="mailto:durmzz9@gmail.com">durmzz9@gmail.com</a></p>
+    </div>
+
+    <div class="section">
+      <div class="section-num">08</div>
+      <h2>Çocukların Gizliliği</h2>
+      <p>Uygulama 18 yaş altı kullanıcılara yönelik değildir ve bu kullanıcılardan bilerek veri toplanmaz. 18 yaş altı bir kullanıcının kayıt olduğu tespit edilirse hesap derhal kapatılır.</p>
+    </div>
+
+    <div class="section">
+      <div class="section-num">09</div>
+      <h2>Politika Değişiklikleri</h2>
+      <p>Bu politika güncellendiğinde uygulama içi bildirim ve/veya e-posta ile kullanıcılar bilgilendirilir. Güncel politikaya her zaman bu sayfadan erişilebilir.</p>
+    </div>
+
+    <div class="warning-box">
+      ⚠️ <strong>Yatırım Riski Uyarısı:</strong> Kripto para piyasaları yüksek risk içerir. Z-LOG tarafından sunulan analizler ve sinyaller bilgilendirme amaçlıdır; yatırım tavsiyesi, alım-satım önerisi veya finansal danışmanlık hizmeti değildir. Nihai yatırım kararı tamamen kullanıcıya aittir.
+    </div>
+
+  </div><!-- /tr-content -->
+
+  <!-- ENGLISH CONTENT -->
+  <div class="en-content">
+
+    <div class="highlight-box">
+      <strong>Important Note:</strong> Z-LOG is an informational platform providing technical analysis and market data only. No financial transactions, money transfers, or investments are made within the app. The analyses provided do not constitute investment advice.
+    </div>
+
+    <div class="section">
+      <div class="section-num">01</div>
+      <h2>Data Controller</h2>
+      <p>This privacy policy explains how Z-LOG mobile application ("App") collects, uses, and protects personal data of its users.</p>
+      <p>Data Controller: Z-LOG Development Team<br>
+      Contact: <a href="mailto:durmzz9@gmail.com">durmzz9@gmail.com</a></p>
+    </div>
+
+    <div class="section">
+      <div class="section-num">02</div>
+      <h2>Data Collected</h2>
+      <p>Our application collects the following data:</p>
+      <ul>
+        <li>Email address (for account creation and authentication)</li>
+        <li>Device ID and fingerprint (for single-device security control)</li>
+        <li>App usage data (signal history, simulation results)</li>
+        <li>Subscription status and purchase history</li>
+        <li>Preferences (language, theme, alarm settings)</li>
+        <li>Crash reports and performance data</li>
+      </ul>
+      <p>The app never collects financial account information, bank card numbers, or exchange API keys.</p>
+    </div>
+
+    <div class="section">
+      <div class="section-num">03</div>
+      <h2>Purpose of Data Use</h2>
+      <ul>
+        <li>Account creation and authentication</li>
+        <li>Subscription management (PRO / ELITE tier control)</li>
+        <li>Single-device security system (preventing multi-device account sharing)</li>
+        <li>Push notifications and signal alerts</li>
+        <li>App performance improvement</li>
+        <li>Technical support</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <div class="section-num">04</div>
+      <h2>Third-Party Services</h2>
+      <ul>
+        <li><strong style="color:var(--text)">Firebase (Google)</strong> — authentication, database, notifications</li>
+        <li><strong style="color:var(--text)">Binance API</strong> — real-time crypto market data (read-only, anonymous)</li>
+        <li><strong style="color:var(--text)">Alternative.me</strong> — Fear & Greed Index data</li>
+        <li><strong style="color:var(--text)">Huawei Ads Kit</strong> — ad display for free users</li>
+        <li><strong style="color:var(--text)">Huawei IAP</strong> — in-app purchase processing</li>
+      </ul>
+      <p>These services have their own privacy policies. Binance API only fetches public market data; no access to the user's exchange account occurs.</p>
+    </div>
+
+    <div class="section">
+      <div class="section-num">05</div>
+      <h2>Data Security</h2>
+      <ul>
+        <li>All data is transmitted over encrypted connections (HTTPS/TLS)</li>
+        <li>Sensitive data is stored encrypted on-device (flutter_secure_storage + AES)</li>
+        <li>Suspicious devices (root, emulator) are automatically detected</li>
+        <li>Single-device control prevents account sharing</li>
+        <li>Firebase security rules prevent unauthorized data access</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <div class="section-num">06</div>
+      <h2>Data Retention</h2>
+      <p>User data is retained while the account is active. Upon account deletion request, data is permanently deleted within 30 days. Data is not shared with third parties except as legally required.</p>
+    </div>
+
+    <div class="section">
+      <div class="section-num">07</div>
+      <h2>User Rights</h2>
+      <ul>
+        <li>You may request access to your personal data</li>
+        <li>You may request correction of your data</li>
+        <li>You may request deletion of your account and all data</li>
+        <li>You may object to data processing activities</li>
+      </ul>
+      <p>For requests: <a href="mailto:durmzz9@gmail.com">durmzz9@gmail.com</a></p>
+    </div>
+
+    <div class="section">
+      <div class="section-num">08</div>
+      <h2>Children's Privacy</h2>
+      <p>The app is not intended for users under 18 and does not knowingly collect data from them. If a user under 18 is detected, the account will be immediately closed.</p>
+    </div>
+
+    <div class="section">
+      <div class="section-num">09</div>
+      <h2>Policy Changes</h2>
+      <p>When this policy is updated, users will be notified via in-app notification and/or email. The current policy is always accessible on this page.</p>
+    </div>
+
+    <div class="warning-box">
+      ⚠️ <strong>Investment Risk Warning:</strong> Cryptocurrency markets carry high risk. Analyses and signals provided by Z-LOG are for informational purposes only; they do not constitute investment advice, trading recommendations, or financial advisory services. All investment decisions are solely the user's responsibility.
+    </div>
+
+  </div><!-- /en-content -->
+
+  <footer>
+    <p>© 2026 Z-LOG · Tüm hakları saklıdır / All rights reserved</p>
+    <p style="margin-top:8px"><a href="terms.html">Kullanım Şartları / Terms of Use</a></p>
+  </footer>
+
+</div>
+
+<script>
+function switchLang(lang) {
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+  event.target.classList.add('active');
+  if (lang === 'tr') {
+    document.querySelector('.tr-content').style.display = 'block';
+    document.querySelector('.en-content').style.display = 'none';
+    document.title = 'Z-LOG — Gizlilik Politikası';
+  } else {
+    document.querySelector('.tr-content').style.display = 'none';
+    document.querySelector('.en-content').style.display = 'block';
+    document.title = 'Z-LOG — Privacy Policy';
+  }
+}
+</script>
+</body>
+</html>

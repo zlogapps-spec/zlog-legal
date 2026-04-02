@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Z-LOG — Kullanım Şartları</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #090c10;
+    --bg-card: #0f1318;
+    --border: #1e2530;
+    --neon: #00ff88;
+    --neon-dim: rgba(0,255,136,0.08);
+    --text: #e8edf2;
+    --text-secondary: #8a95a3;
+    --text-muted: #4a5568;
+    --accent: #00ccff;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.8;
+    min-height: 100vh;
+  }
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,255,136,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,255,136,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .container { max-width: 780px; margin: 0 auto; padding: 60px 24px 80px; position: relative; z-index: 1; }
+  header { text-align: center; margin-bottom: 56px; padding-bottom: 40px; border-bottom: 1px solid var(--border); }
+  .logo { font-family: 'Orbitron', monospace; font-weight: 900; font-size: 2.2rem; letter-spacing: 0.15em; color: var(--neon); text-shadow: 0 0 30px rgba(0,255,136,0.4); margin-bottom: 8px; }
+  .logo span { color: var(--text-secondary); font-weight: 400; font-size: 1rem; letter-spacing: 0.3em; display: block; margin-top: 4px; font-family: 'DM Sans', sans-serif; }
+  h1 { font-family: 'Orbitron', monospace; font-size: 1.1rem; font-weight: 700; letter-spacing: 0.2em; color: var(--text-secondary); margin-top: 24px; text-transform: uppercase; }
+  .meta { font-size: 0.8rem; color: var(--text-muted); margin-top: 12px; letter-spacing: 0.05em; }
+  .section { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 32px; margin-bottom: 20px; position: relative; overflow: hidden; }
+  .section::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: linear-gradient(90deg, transparent, var(--neon), transparent); opacity: 0; transition: opacity 0.3s; }
+  .section:hover::before { opacity: 0.4; }
+  .section-num { font-family: 'Orbitron', monospace; font-size: 0.65rem; color: var(--neon); letter-spacing: 0.2em; margin-bottom: 10px; opacity: 0.7; }
+  h2 { font-family: 'Orbitron', monospace; font-size: 0.9rem; font-weight: 700; color: var(--text); letter-spacing: 0.1em; margin-bottom: 16px; text-transform: uppercase; }
+  p { font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 12px; }
+  p:last-child { margin-bottom: 0; }
+  ul { list-style: none; margin: 12px 0; }
+  ul li { font-size: 0.9rem; color: var(--text-secondary); padding: 6px 0 6px 20px; position: relative; border-bottom: 1px solid rgba(30,37,48,0.5); }
+  ul li:last-child { border-bottom: none; }
+  ul li::before { content: '▸'; position: absolute; left: 0; color: var(--neon); font-size: 0.7rem; top: 8px; opacity: 0.7; }
+  .highlight-box { background: var(--neon-dim); border: 1px solid rgba(0,255,136,0.15); border-radius: 8px; padding: 16px 20px; margin: 16px 0; font-size: 0.85rem; color: var(--text); font-weight: 400; }
+  .highlight-box strong { color: var(--neon); font-weight: 500; }
+  .warning-box { background: rgba(255,80,80,0.06); border: 1px solid rgba(255,80,80,0.2); border-radius: 8px; padding: 16px 20px; margin: 16px 0; font-size: 0.85rem; color: #ff8080; }
+  a { color: var(--neon); text-decoration: none; border-bottom: 1px solid rgba(0,255,136,0.3); transition: border-color 0.2s; }
+  a:hover { border-color: var(--neon); }
+  footer { text-align: center; padding-top: 40px; border-top: 1px solid var(--border); margin-top: 20px; }
+  footer p { font-size: 0.75rem; color: var(--text-muted); letter-spacing: 0.05em; }
+  .lang-switch { display: flex; justify-content: center; gap: 12px; margin-bottom: 40px; }
+  .lang-btn { font-family: 'Orbitron', monospace; font-size: 0.7rem; letter-spacing: 0.15em; padding: 6px 16px; border-radius: 4px; cursor: pointer; border: 1px solid var(--border); background: transparent; color: var(--text-muted); transition: all 0.2s; }
+  .lang-btn.active { border-color: var(--neon); color: var(--neon); background: var(--neon-dim); }
+  .en-content { display: none; }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header>
+    <div class="logo">Z-LOG<span>KRİPTO ANALİZ PLATFORMU</span></div>
+    <h1>Kullanım Şartları</h1>
+    <p class="meta">Son güncelleme: 02 Nisan 2026 &nbsp;·&nbsp; Versiyon 1.0</p>
+  </header>
+
+  <div class="lang-switch">
+    <button class="lang-btn active" onclick="switchLang('tr', event)">🇹🇷 TÜRKÇE</button>
+    <button class="lang-btn" onclick="switchLang('en', event)">🇬🇧 ENGLISH</button>
+  </div>
+
+  <!-- TÜRKÇE -->
+  <div class="tr-content">
+
+    <div class="warning-box">
+      ⚠️ <strong>Yatırım Tavsiyesi Değildir:</strong> Z-LOG yalnızca teknik analiz bilgisi sunar. Uygulama içindeki hiçbir sinyal, skor veya analiz yatırım tavsiyesi, alım-satım önerisi ya da finansal danışmanlık hizmeti değildir. Kripto para yatırımları yüksek risk içerir; tüm kararlar kullanıcının sorumluluğundadır.
+    </div>
+
+    <div class="section">
+      <div class="section-num">01</div>
+      <h2>Kabul ve Kapsam</h2>
+      <p>Z-LOG uygulamasını indirerek, kurarak veya kullanarak bu Kullanım Şartlarını kabul etmiş olursunuz. Kabul etmiyorsanız uygulamayı kullanmayınız.</p>
+      <p>Bu şartlar Z-LOG mobil uygulaması, web sitesi ve ilgili tüm hizmetler için geçerlidir.</p>
+    </div>
+
+    <div class="section">
+      <div class="section-num">02</div>
+      <h2>Hizmetin Niteliği</h2>
+      <p>Z-LOG aşağıdaki hizmetleri sunar:</p>
+      <ul>
+        <li>Kripto para teknik analizi ve indikatör hesaplama</li>
+        <li>Piyasa verisi görselleştirme (grafik, overlay)</li>
+        <li>Algoritmik sinyal üretimi (BUY / SELL / HOLD)</li>
+        <li>Sanal para ile simülasyon (Arena modu)</li>
+        <li>Fiyat alarmı bildirimleri</li>
+      </ul>
+      <div class="highlight-box">
+        <strong>Z-LOG bir borsa değildir.</strong> Uygulama içinde gerçek para ile herhangi bir alım-satım işlemi yapılamaz. Gerçek işlemler için kullanıcı kendi tercih ettiği borsa platformunu (Binance, BtcTurk vb.) kullanmalıdır.
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-num">03</div>
+      <h2>Kullanıcı Yükümlülükleri</h2>
+      <ul>
+        <li>18 yaşından büyük olduğunuzu beyan edersiniz</li>
+        <li>Hesabınızı yalnızca kendiniz kullanırsınız (paylaşım yasaktır)</li>
+        <li>Uygulamayı yalnızca yasal amaçlarla kullanırsınız</li>
+        <li>Sistemleri manipüle etmeye, tersine mühendislik yapmaya veya kırıp geçmeye çalışmazsınız</li>
+        <li>Başkalarının hesaplarına erişmeye çalışmazsınız</li>
+        <li>Bot, otomasyonlu araç veya yazılımla veri çekmeye çalışmazsınız</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <div class="section-num">04</div>
+      <h2>Abonelik ve Ödeme</h2>
+      <ul>
+        <li>Ücretsiz (FREE), PRO ve ELITE olmak üzere üç kullanım seviyesi mevcuttur</li>
+        <li>Abonelikler Huawei AppGallery üzerinden yönetilir</li>
+        <li>Aylık abonelikler otomatik olarak yenilenir</li>
+        <li>İptal işlemi mevcut abonelik döneminin sonunda geçerli olur</li>
+        <li>Dijital ürün niteliğinden dolayı iade politikası Huawei'nin standart kurallarına tabidir</li>
+        <li>Bir hesap aynı anda yalnızca bir cihazda aktif olabilir</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <div class="section-num">05</div>
+      <h2>Sorumluluk Reddi</h2>
+      <p>Z-LOG, sunduğu analizlerin ve sinyallerin doğruluğunu garanti etmez. Teknik analiz geçmiş verilere dayanır; gelecekteki fiyat hareketlerini kesin olarak öngöremez.</p>
+      <ul>
+        <li>Sinyal veya analize dayalı yatırım kararlarından doğan kayıplar</li>
+        <li>Piyasa koşullarından kaynaklanan zararlar</li>
+        <li>İnternet bağlantısı veya veri gecikmesinden kaynaklanan eksik bilgi</li>
+        <li>Üçüncü taraf borsa platformlarının hata veya kesintileri</li>
+      </ul>
+      <p>için Z-LOG hiçbir sorumluluk kabul etmez.</p>
+    </div>
+
+    <div class="section">
+      <div class="section-num">06</div>
+      <h2>Fikri Mülkiyet</h2>
+      <p>Z-LOG uygulaması, algoritmaları, tasarımı, Z-LOG skoru metodolojisi ve tüm içerikleri geliştiriciye aittir. İzinsiz kopyalama, dağıtım veya ticari kullanım yasaktır.</p>
+    </div>
+
+    <div class="section">
+      <div class="section-num">07</div>
+      <h2>Hesap Askıya Alma ve Kapatma</h2>
+      <p>Aşağıdaki durumlarda hesabınız uyarısız askıya alınabilir veya kapatılabilir:</p>
+      <ul>
+        <li>Bu şartların ihlali</li>
+        <li>Hesap paylaşımı veya birden fazla cihazda eş zamanlı kullanım girişimi</li>
+        <li>Uygulamanın manipüle edilmeye veya kırılmaya çalışılması</li>
+        <li>Root'lu veya yetkisiz cihazdan sürekli erişim</li>
+        <li>Sahte abonelik veya ödeme girişimi</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <div class="section-num">08</div>
+      <h2>Değişiklikler</h2>
+      <p>Bu şartlar önceden bildirim yapılarak güncellenebilir. Önemli değişiklikler uygulama içi bildirim veya e-posta ile duyurulur. Değişikliklerden sonra uygulamayı kullanmaya devam etmek yeni şartları kabul etmek anlamına gelir.</p>
+    </div>
+
+    <div class="section">
+      <div class="section-num">09</div>
+      <h2>Uygulanacak Hukuk</h2>
+      <p>Bu şartlar Türkiye Cumhuriyeti kanunlarına tabidir. Uyuşmazlıklarda İstanbul mahkemeleri yetkilidir.</p>
+      <p>İletişim: <a href="mailto:durmzz9@gmail.com">durmzz9@gmail.com</a></p>
+    </div>
+
+  </div><!-- /tr-content -->
+
+  <!-- ENGLISH -->
+  <div class="en-content">
+
+    <div class="warning-box">
+      ⚠️ <strong>Not Investment Advice:</strong> Z-LOG provides technical analysis information only. No signal, score, or analysis within the app constitutes investment advice, trading recommendation, or financial advisory service. Cryptocurrency investments carry high risk; all decisions are the user's sole responsibility.
+    </div>
+
+    <div class="section">
+      <div class="section-num">01</div>
+      <h2>Acceptance and Scope</h2>
+      <p>By downloading, installing, or using the Z-LOG application, you agree to these Terms of Use. If you do not agree, please do not use the application.</p>
+      <p>These terms apply to the Z-LOG mobile application, website, and all related services.</p>
+    </div>
+
+    <div class="section">
+      <div class="section-num">02</div>
+      <h2>Nature of Service</h2>
+      <p>Z-LOG provides the following services:</p>
+      <ul>
+        <li>Cryptocurrency technical analysis and indicator calculation</li>
+        <li>Market data visualization (charts, overlays)</li>
+        <li>Algorithmic signal generation (BUY / SELL / HOLD)</li>
+        <li>Virtual currency simulation (Arena mode)</li>
+        <li>Price alarm notifications</li>
+      </ul>
+      <div class="highlight-box">
+        <strong>Z-LOG is not an exchange.</strong> No real-money trading can be performed within the app. For actual trades, users must use their preferred exchange platform (Binance, etc.).
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-num">03</div>
+      <h2>User Obligations</h2>
+      <ul>
+        <li>You confirm you are 18 years of age or older</li>
+        <li>You use your account solely for yourself (sharing is prohibited)</li>
+        <li>You use the app for lawful purposes only</li>
+        <li>You will not attempt to manipulate, reverse-engineer, or circumvent any systems</li>
+        <li>You will not attempt to access other users' accounts</li>
+        <li>You will not use bots or automated tools to scrape data</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <div class="section-num">04</div>
+      <h2>Subscription and Payment</h2>
+      <ul>
+        <li>Three tiers are available: Free, PRO, and ELITE</li>
+        <li>Subscriptions are managed via Huawei AppGallery</li>
+        <li>Monthly subscriptions auto-renew</li>
+        <li>Cancellations take effect at the end of the current billing period</li>
+        <li>Refund policy is subject to Huawei's standard rules for digital products</li>
+        <li>One account may be active on only one device at a time</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <div class="section-num">05</div>
+      <h2>Disclaimer</h2>
+      <p>Z-LOG does not guarantee the accuracy of its analyses or signals. Technical analysis is based on historical data and cannot reliably predict future price movements.</p>
+      <p>Z-LOG accepts no responsibility for losses arising from investment decisions based on signals or analyses, market conditions, data delays, or third-party exchange errors.</p>
+    </div>
+
+    <div class="section">
+      <div class="section-num">06</div>
+      <h2>Intellectual Property</h2>
+      <p>The Z-LOG application, algorithms, design, Z-LOG score methodology, and all content belong to the developer. Unauthorized copying, distribution, or commercial use is prohibited.</p>
+    </div>
+
+    <div class="section">
+      <div class="section-num">07</div>
+      <h2>Account Suspension and Termination</h2>
+      <p>Your account may be suspended or terminated without notice for: violation of these terms, account sharing, attempting to manipulate or crack the application, persistent access from rooted or unauthorized devices, or fraudulent subscription/payment attempts.</p>
+    </div>
+
+    <div class="section">
+      <div class="section-num">08</div>
+      <h2>Changes</h2>
+      <p>These terms may be updated with prior notice. Significant changes will be announced via in-app notification or email. Continued use of the app after changes constitutes acceptance of the new terms.</p>
+    </div>
+
+    <div class="section">
+      <div class="section-num">09</div>
+      <h2>Governing Law</h2>
+      <p>These terms are governed by the laws of the Republic of Turkey. Istanbul courts have jurisdiction over disputes.</p>
+      <p>Contact: <a href="mailto:durmzz9@gmail.com">durmzz9@gmail.com</a></p>
+    </div>
+
+  </div><!-- /en-content -->
+
+  <footer>
+    <p>© 2026 Z-LOG · Tüm hakları saklıdır / All rights reserved</p>
+    <p style="margin-top:8px"><a href="privacy-policy.html">Gizlilik Politikası / Privacy Policy</a></p>
+  </footer>
+
+</div>
+
+<script>
+function switchLang(lang, event) {
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+  event.target.classList.add('active');
+  if (lang === 'tr') {
+    document.querySelector('.tr-content').style.display = 'block';
+    document.querySelector('.en-content').style.display = 'none';
+    document.title = 'Z-LOG — Kullanım Şartları';
+  } else {
+    document.querySelector('.tr-content').style.display = 'none';
+    document.querySelector('.en-content').style.display = 'block';
+    document.title = 'Z-LOG — Terms of Use';
+  }
+}
+</script>
+</body>
+</html>
